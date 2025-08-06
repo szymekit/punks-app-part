@@ -1,0 +1,15 @@
+@if (response(); as res) {
+    <div class="fixed text-white inset-0 bg-black/60 flex items-center justify-center z-50">
+        <div class="bg-zinc-900 rounded-2xl w-full max-w-500 p-8 space-y-6 text-center">
+            <svg class="w-10 h-10 text-brand mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <h2 class="text-2xl font-semibold">Transaction finished!</h2>
+            <p class="text-lg">{{ res.request.sellAmount }} {{ res.request.sellToken }} → {{ res.request.buyToken }}</p>
+            <p class="text-sm text-gray-400">1 {{ res.request.sellToken }}
+                = {{ res.request.price | number:'1.2-2' }} {{ res.request.buyToken }}</p>
+            <button class="btn-primary w-full" (click)="close.emit()">Close</button>
+        </div>
+    </div>
+}

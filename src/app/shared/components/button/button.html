@@ -1,0 +1,16 @@
+<button
+  [disabled]="disabled()"
+  class="flex items-center justify-center w-full
+         py-3 px-4 h-11 rounded-lg space-x-2 transition
+         font-medium select-none
+         text-black
+         disabled:cursor-not-allowed"
+  [ngClass]="{
+    'bg-brand bg-brand/90 disabled:bg-brand/40': variant() === 'primary',
+    'bg-transparent text-brand':                     variant() === 'tab',
+    'bg-zinc-900/80 border border-gray-500/40 text-white':
+                                                   variant() === 'token' && token,
+    'bg-brand text-black':                          variant() === 'token' && !token
+  }">
+  <ng-content />
+</button>

@@ -1,0 +1,48 @@
+<div class="max-w-500 mt-8 mx-auto rounded-2xl shadow-xl space-y-6">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4 relative">
+    <app-token-amount-input
+      [control]="form.controls.sellAmount"
+      [token]="sellToken()"
+      label="Sell"
+      (focus)="lastEdited = 'sell'"
+      (selectToken)="openTokenModal('sell')">
+    </app-token-amount-input>
+
+    <button type="button" (click)="swapTokens()" class="bg-zinc-900  mx-auto block swap-button">
+      <svg class="w-6 h-6 rotate-90 text-brand" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2">
+        <polyline points="5 12 19 12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </button>
+
+    <app-token-amount-input
+      [control]="form.controls.buyAmount"
+      [token]="buyToken()"
+      label="Buy"
+      (focus)="lastEdited = 'buy'"
+      (selectToken)="openTokenModal('buy')">
+    </app-token-amount-input>
+
+    <p class="text-center text-sm text-white">{{ priceLabel() }}</p>
+  </form>
+</div>
+<div class="max-w-500 mt-6 mx-auto">
+  <app-button variant="primary"
+              type="submit"
+              [full]="true"
+              (click)="submit()"
+              [disabled]="form.invalid">
+    Sell {{ sellToken() ?? 'ETH' }}
+  </app-button>
+</div>
+
+<app-token-select-modal
+  [opened]="modalOpen()"
+  (close)="modalOpen.set(false)"
+  (select)="tokenSelected($event); modalOpen.set(false)"
+></app-token-select-modal>
+
+<app-swap-summary-modal
+  [response]="response()"
+  (close)="response.set(null)"
+></app-swap-summary-modal>

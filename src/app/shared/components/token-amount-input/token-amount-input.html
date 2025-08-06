@@ -1,0 +1,38 @@
+<div class="bg-zinc-900 rounded-2xl p-5
+            border border-transparent
+            focus-within:border-brand
+            transition-colors">
+  <span class="text-sm text-gray-400 block mb-3">{{ label() }}</span>
+
+  <div class="flex flex-nowrap items-center gap-4">
+    <input type="text"
+           class="flex-1 min-w-0 bg-transparent outline-none text-white text-4xl leading-none"
+           [formControl]="control()"
+           [ngClass]="{'border-red-500': error()}"
+           (keydown)="onKeyDown($event)"
+           (paste)="onPaste($event)"
+           placeholder="Enter value"
+           autocomplete="off"/>
+
+    <button type="button"
+            class="flex-shrink-0 flex items-center px-5 py-2 rounded-xl space-x-2 transition"
+            (click)="selectToken.emit()"
+            [ngClass]="{
+              'bg-brand text-black': !token(),
+              'bg-zinc-900/80 text-white border border-gray-500/40': token()
+            }">
+      @if (token(); as sym) {
+        <img [src]="'assets/icons/' + sym.toLowerCase() + '.svg'"
+             class="w-6 h-6 invert brightness-200"/>
+      }
+      <span class="font-normal text-lg">
+        {{ token() ?? 'Select token' }}
+      </span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+  </div>
+</div>
